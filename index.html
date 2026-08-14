@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Activity 3</title>
+</head>
+<body>
+  <h2>Sort the Entered Array</h2>
+  
+  <p>Enter your array values (separated by commas):</p>
+  <input type="text" id="userArray" placeholder="e.g. 45, 12, 89, 7, 23">
+  
+  <br><br>
+  <button onclick="processArray()">Arrange Array</button>
+
+  <div id="output"></div>
+
+  <script>
+    function processArray() {
+      const rawInput = document.getElementById("userArray").value;
+      const output = document.getElementById("output");
+
+      if (rawInput === "") {
+        output.innerHTML = "Please enter some numbers.";
+        return;
+      }
+
+      const rawNumbers = rawInput.split(",");
+      const originalArray = [];
+      const orderedArray = [];
+
+      for (let i = 0; i < rawNumbers.length; i++) {
+        const val = Number(rawNumbers[i].trim());
+        originalArray[i] = val;
+        orderedArray[i] = val;
+      }
+
+      for (let i = 0; i < orderedArray.length - 1; i++) {
+        for (let j = 0; j < orderedArray.length - 1 - i; j++) {
+          if (orderedArray[j] > orderedArray[j + 1]) {
+            let temp = orderedArray[j];
+            orderedArray[j] = orderedArray[j + 1];
+            orderedArray[j + 1] = temp;
+          }
+        }
+      }
+
+      let html = "<h3>Original Array:</h3>";
+      for (let i = 0; i < originalArray.length; i++) {
+        html += "Index " + i + ": " + originalArray[i] + "<br>";
+      }
+
+      html += "<h3>Sorted Array:</h3>";
+      for (let i = 0; i < orderedArray.length; i++) {
+        html += "Index " + i + ": " + orderedArray[i] + "<br>";
+      }
+
+      output.innerHTML = html;
+    }
+  </script>
+</body>
+</html>
